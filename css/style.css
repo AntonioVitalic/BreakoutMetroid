@@ -1,0 +1,230 @@
+@import url('https://fonts.googleapis.com/css2?family=Press+Start+2P&display=swap');
+
+:root {
+  --metroid-orange: #ff8800;
+  --metroid-orange-dim: #cc5500;
+  --metroid-yellow: #ffd700;
+  --metroid-green: #44ff44;
+  --metroid-red: #ff2244;
+  --metroid-cyan: #66ffff;
+  --metroid-dark: #0a0010;
+  --metroid-darker: #050008;
+  --metroid-panel: #1a0a20;
+}
+
+* {
+  box-sizing: border-box;
+  margin: 0;
+  padding: 0;
+}
+
+html, body {
+  width: 100%;
+  height: 100%;
+  background: var(--metroid-darker);
+  font-family: 'Press Start 2P', monospace;
+  color: var(--metroid-orange);
+  overflow: hidden;
+  user-select: none;
+  -webkit-user-select: none;
+}
+
+body {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  min-height: 100vh;
+}
+
+#game-container {
+  position: relative;
+  width: 800px;
+  height: 600px;
+  border: 3px solid var(--metroid-orange);
+  box-shadow:
+    0 0 20px var(--metroid-orange),
+    inset 0 0 40px rgba(255, 136, 0, 0.1);
+  background: var(--metroid-dark);
+}
+
+canvas {
+  display: block;
+  width: 100%;
+  height: 100%;
+  image-rendering: pixelated;
+  image-rendering: crisp-edges;
+}
+
+#hud {
+  position: absolute;
+  top: 0;
+  left: 0;
+  width: 100%;
+  display: flex;
+  justify-content: space-between;
+  padding: 12px 20px;
+  font-size: 10px;
+  pointer-events: none;
+  z-index: 10;
+  text-shadow: 0 0 8px var(--metroid-orange);
+}
+
+.hud-left, .hud-center, .hud-right {
+  display: flex;
+  flex-direction: column;
+  gap: 6px;
+}
+
+.hud-center { align-items: center; }
+.hud-right { align-items: flex-end; }
+
+.label {
+  color: var(--metroid-yellow);
+  font-size: 8px;
+  letter-spacing: 1px;
+  opacity: 0.8;
+}
+
+#lives {
+  display: flex;
+  gap: 4px;
+}
+
+.life-bar {
+  width: 14px;
+  height: 14px;
+  background: var(--metroid-orange);
+  border: 1px solid var(--metroid-yellow);
+  box-shadow: 0 0 6px var(--metroid-orange);
+}
+
+#score, #level {
+  font-size: 14px;
+  color: var(--metroid-orange);
+}
+
+.overlay {
+  position: absolute;
+  top: 0;
+  left: 0;
+  width: 100%;
+  height: 100%;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  gap: 22px;
+  background: rgba(5, 0, 8, 0.85);
+  z-index: 20;
+  text-align: center;
+  padding: 20px;
+}
+
+.overlay.hidden, .hidden {
+  display: none;
+}
+
+.title {
+  font-size: 42px;
+  color: var(--metroid-orange);
+  letter-spacing: 6px;
+  text-shadow:
+    0 0 12px var(--metroid-orange),
+    0 0 24px var(--metroid-red);
+  animation: glow 2s ease-in-out infinite alternate;
+}
+
+.subtitle {
+  font-size: 28px;
+  color: var(--metroid-yellow);
+  letter-spacing: 8px;
+  text-shadow: 0 0 12px var(--metroid-yellow);
+}
+
+@keyframes glow {
+  from { text-shadow: 0 0 12px var(--metroid-orange), 0 0 24px var(--metroid-red); }
+  to   { text-shadow: 0 0 20px var(--metroid-orange), 0 0 40px var(--metroid-yellow); }
+}
+
+h2 {
+  font-size: 24px;
+  color: var(--metroid-orange);
+  letter-spacing: 4px;
+  text-shadow: 0 0 12px var(--metroid-orange);
+}
+
+h2.alert {
+  color: var(--metroid-red);
+  text-shadow: 0 0 12px var(--metroid-red);
+  animation: alert 0.5s ease-in-out infinite alternate;
+}
+
+h2.success {
+  color: var(--metroid-green);
+  text-shadow: 0 0 12px var(--metroid-green);
+}
+
+@keyframes alert {
+  from { opacity: 0.7; }
+  to { opacity: 1; }
+}
+
+.prompt {
+  font-size: 12px;
+  color: var(--metroid-cyan);
+  animation: blink 1s steps(2) infinite;
+}
+
+@keyframes blink {
+  50% { opacity: 0.2; }
+}
+
+.controls {
+  font-size: 9px;
+  color: var(--metroid-orange);
+  opacity: 0.85;
+  line-height: 1.8;
+}
+
+.key {
+  display: inline-block;
+  padding: 4px 8px;
+  border: 1px solid var(--metroid-orange);
+  background: rgba(255, 136, 0, 0.1);
+  color: var(--metroid-yellow);
+  border-radius: 2px;
+  font-size: 10px;
+  margin: 0 2px;
+}
+
+.hint {
+  font-size: 8px;
+  color: var(--metroid-orange);
+  opacity: 0.5;
+  margin-top: 30px;
+  letter-spacing: 2px;
+}
+
+#level-banner {
+  background: transparent;
+  pointer-events: none;
+  animation: banner-fade 2.5s ease-in-out forwards;
+}
+
+#level-banner h2 {
+  font-size: 36px;
+  color: var(--metroid-yellow);
+}
+
+#level-banner p {
+  font-size: 18px;
+  color: var(--metroid-orange);
+  letter-spacing: 6px;
+}
+
+@keyframes banner-fade {
+  0%   { opacity: 0; transform: scale(0.8); }
+  20%  { opacity: 1; transform: scale(1); }
+  80%  { opacity: 1; transform: scale(1); }
+  100% { opacity: 0; transform: scale(1.1); }
+}
