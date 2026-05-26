@@ -2,6 +2,8 @@
 
 Un Breakout clásico con temática Metroid, jugable en cualquier navegador moderno.
 
+**Jugar ahora**: [breakout-metroid.vercel.app](https://breakout-metroid.vercel.app/)
+
 ## Cómo jugar
 
 Abre `index.html` directamente en el navegador, o sirve la carpeta con un servidor estático:
