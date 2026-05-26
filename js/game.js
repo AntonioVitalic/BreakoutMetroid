@@ -229,15 +229,17 @@
         game.powerTimers.wide = 600; // ~10s a 60fps
         break;
       case 'M': {
-        // Multi-ball: añade dos bolas más
+        // Multi-ball: añade dos bolas más, respetando la velocidad actual
+        // (clave para que el power-up Slow afecte también a las bolas nuevas).
         const existing = game.balls.find(b => b.vx !== 0 || b.vy !== 0) || game.balls[0];
+        const currentSpeed = Math.hypot(existing.vx, existing.vy) || existing.baseSpeed;
         for (let i = 0; i < 2; i++) {
           const angle = -Math.PI / 2 + (Math.random() - 0.5) * 1.2;
           game.balls.push({
             x: existing.x,
             y: existing.y,
-            vx: Math.cos(angle) * existing.baseSpeed,
-            vy: Math.sin(angle) * existing.baseSpeed,
+            vx: Math.cos(angle) * currentSpeed,
+            vy: Math.sin(angle) * currentSpeed,
             r: existing.r,
             baseSpeed: existing.baseSpeed
           });
@@ -682,10 +684,11 @@
     setState(STATE.MENU);
     requestAnimationFrame(loop);
 
-    // Música del menú tras primera tecla
+    // Música del menú tras primera tecla. Si el usuario ya pulsó Space y arrancó
+    // partida, NO sobrescribir con la música del menú (evita race entre handlers).
     const firstInteraction = () => {
       Audio.init();
-      Audio.playMusic('menu');
+      if (game.state === STATE.MENU) Audio.playMusic('menu');
       window.removeEventListener('keydown', firstInteraction);
       window.removeEventListener('click', firstInteraction);
     };
